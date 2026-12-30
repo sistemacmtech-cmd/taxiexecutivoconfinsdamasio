@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Táxi Executivo em Confins - Transporte seguro, pontual e confortável.">
+    <meta name="theme-color" content="#000000">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <title>Damásio | Táxi Executivo - Aeroporto de Confins (CNF)</title>
+    <!-- Fontes Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Ícones Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+   
+    <style>
+        :root {
+            --bg-dark: #0b0d10;
+            --bg-card: #151921;
+            --accent: #d4af37;
+            --accent-hover: #f1c40f;
+            --text-light: #f4f4f4;
+            --text-muted: #a0a8b8;
+            --whatsapp: #25d366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Cabeçalho / Navbar */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(11, 13, 16, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            z-index: 1000;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text-light);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .btn-menu-mobile {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 90vh;
+            padding: 120px 5% 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(11, 13, 16, 0.78), rgba(11, 13, 16, 0.88)), url('1000437427.jpg') center 65%/cover no-repeat;
+        }
+
+        .hero-content {
+            max-width: 850px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 35px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.2s, background 0.3s;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-whatsapp {
+            background: var(--whatsapp);
+            color: #fff;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-light);
+            border: 2px solid var(--accent);
+        }
+
+        .btn-outline:hover {
+            background: var(--accent);
+            color: #000;
+        }
+
+        /* Seções Gerais */
+        section {
+            padding: 80px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        /* Apresentação em Vídeo / Slide da Empresa e Seguradora */
+        .video-showcase {
+            background-color: var(--bg-card);
+            border-radius: 16px;
+            padding: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            background: #000;
+        }
+
+        .video-container video {
+            width: 100%;
+            display: block;
+            max-height: 520px;
+            object-fit: cover;
+        }
+
+        .seguradora-destaque {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .info-box {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .info-box i {
+            color: var(--accent);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .info-box h4 {
+            margin-bottom: 6px;
+            font-size: 1.05rem;
+        }
+
+        .info-box p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Galeria do Veículo */
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .veiculo-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: transform 0.3s;
+        }
+
+        .veiculo-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .veiculo-card img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        .veiculo-card-body {
+            padding: 20px;
+        }
+
+        .veiculo-card-body h3 {
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .veiculo-card-body p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Histórias de Sucesso & Depoimentos */
+        .depoimentos-bg {
+            background-color: var(--bg-card);
+        }
+
+        .depoimentos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .depoimento-card {
+            background: var(--bg-dark);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .estrelas {
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .depoimento-card p {
+            font-style: italic;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .cliente-nome {
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .cliente-cargo {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Localização e Contato */
+        .localizacao-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .endereco-card {
+            background: var(--bg-card);
+            padding: 35px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .endereco-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            align-items: flex-start;
+        }
+
+        .endereco-item i {
+            color: var(--accent);
+            font-size: 1.3rem;
+            margin-top: 4px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .social-btn:hover {
+            background: var(--accent);
+            color: #000;
+        }
+
+        .mapa-container iframe {
+            width: 100%;
+            height: 360px;
+            border-radius: 12px;
+            border: 0;
+        }
+
+        /* Botão Flutuante WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: var(--whatsapp);
+            color: #fff;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* Rodapé */
+        footer {
+            background: #060709;
+            text-align: center;
+            padding: 30px 5%;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 65px;
+                left: 0;
+                width: 100%;
+                background: rgba(11, 13, 16, 0.98);
+                padding: 20px 5%;
+                border-bottom: 1px solid var(--accent);
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            .btn-menu-mobile {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.1rem;
+            }
+
+            .video-showcase {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cabeçalho -->
+    <header>
+        <a href="#inicio" class="logo">DAMÁSIO <span>TÁXI EXECUTIVO CONFINS</span></a>
+        <button class="btn-menu-mobile" id="menuBtn" aria-label="Abrir Menu">
+            <i class="fas fa-bars"></i>
+        </button>
+        <nav>
+            <ul id="navMenu">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#seguradora">Apresentação & Seguro</a></li>
+                <li><a href="#veiculo">Nosso Veículo</a></li>
+                <li><a href="#depoimentos">Depoimentos</a></li>
+                <li><a href="#localizacao">Localização & Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Seção Principal (Hero) -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <div class="badge"><i class="fas fa-plane-departure"></i> Aeroporto de Confins (CNF)</div>
+            <h1>Conforto, Pontualidade e Segurança no Seu Traslado Executivo</h1>
+            <p>Atendimento personalizado com Damásio no Aeroporto Internacional Belo Horizonte/Confins–Tancredo Neves. Viagens corporativas e particulares com veículo híbrido de alto padrão.</p>
+            <div class="hero-buttons">
+                <a href="https://wa.me/5531991567439?text=Ol%C3%A1%20Dam%C3%A1sio%2C%20gostaria%20de%20agendar%20um%20t%C3%A1xi%20executivo%20no%20Aeroporto%20de%20Confins." target="_blank" class="btn btn-whatsapp">
+                    <i class="fab fa-whatsapp"></i> Chamar no WhatsApp
+                </a>
+                <a href="#veiculo" class="btn btn-outline">
+                    <i class="fas fa-car"></i> Conhecer o Veículo
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Apresentação em Slide/Vídeo & Seguradora -->
+    <section id="seguradora">
+        <div class="section-title">
+            <h2>Apresentação & Proteção Total</h2>
+            <p>Confira nosso slide de apresentação e conheça a estrutura e o seguro completo que garantem a tranquilidade de cada viagem.</p>
+        </div>
+        <div class="video-showcase">
+            <div class="video-container">
+                <video controls autoplay muted loop playsinline poster="1000437427.jpg">
+                    <source src="1000437512.mp4" type="video/mp4">
+                    Seu navegador não suporta a reprodução de vídeo.
+                </video>
+            </div>
+            <div class="seguradora-destaque">
+                <div class="info-box">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>Cobertura de Seguradora</h4>
+                    <p>Viagens protegidas com apólice ativa e seguro de passageiros para máxima tranquilidade em todo o trajeto.</p>
+                </div>
+                <div class="info-box">
+                    <i class="fas fa-clock"></i>
+                    <h4>Pontualidade Rigorosa</h4>
+                    <p>Acompanhamento em tempo real do seu voo no Aeroporto de Confins para embarque sem atrasos.</p>
+                </div>
+                <div class="info-box">
+                    <i class="fas fa-user-tie"></i>
+                    <h4>Atendimento Executivo</h4>
+                    <p>Motorista experiente, discreto e focado em oferecer uma experiência de alto padrão do início ao fim.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeria do Veículo -->
+    <section id="veiculo">
+        <div class="section-title">
+            <h2>Nosso Veículo: BYD Song Pro</h2>
+            <p>SUV moderno, silencioso, espaçoso e climatizado, ideal para viagens executivas, famílias e traslados com bagagem.</p>
+        </div>
+        <div class="galeria-grid">
+            <div class="veiculo-card">
+                <img src="1000437423.jpg" alt="BYD Song Pro Executivo - Frente">
+                <div class="veiculo-card-body">
+                    <h3>Design Imponente</h3>
+                    <p>Apresentação sofisticada e moderna para receber executivos, clientes corporativos e turistas com excelência.</p>
+                </div>
+            </div>
+            <div class="veiculo-card">
+                <img src="1000437428.jpg" alt="BYD Song Pro Executivo - Traseira">
+                <div class="veiculo-card-body">
+                    <h3>Espaço & Porta-Malas</h3>
+                    <p>Amplo espaço interno e bagageiro generoso para acomodar suas malas com total conforto e segurança.</p>
+                </div>
+            </div>
+            <div class="veiculo-card">
+                <img src="1000437427.jpg" alt="BYD Song Pro Executivo - Lateral">
+                <div class="veiculo-card-body">
+                    <h3>Conforto Híbrido Silencioso</h3>
+                    <p>Tecnologia híbrida que garante uma viagem extremamente suave, silenciosa e agradável até o seu destino.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Histórias de Sucesso & Depoimentos -->
+    <section class="depoimentos-bg" id="depoimentos">
+        <div class="section-title">
+            <h2>Histórias de Sucesso & Depoimentos</h2>
+            <p>A satisfação de quem viaja com tranquilidade e pontualidade pelo Aeroporto de Confins.</p>
+        </div>
+        <div class="depoimentos-grid">
+            <div class="depoimento-card">
+                <div class="estrelas">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p>"Meu voo atrasou quase duas horas em Confins e o Damásio acompanhou tudo e estava lá no desembarque com um sorriso no rosto. Carro impecável!"</p>
+                <div class="cliente-nome">Ricardo Almeida</div>
+                <div class="cliente-cargo">Diretor Comercial — Viagem Corporativa</div>
+            </div>
+            <div class="depoimento-card">
+                <div class="estrelas">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p>"Sempre utilizo o serviço quando venho a Belo Horizonte. O BYD Song Pro é super silencioso e confortável, e saber que o transporte é segurado traz muita paz."</p>
+                <div class="cliente-nome">Fernanda Costa</div>
+                <div class="cliente-cargo">Consultora de Projetos</div>
+            </div>
+            <div class="depoimento-card">
+                <div class="estrelas">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p>"Viajei com minha família e muitas malas. Atendimento nota 10, direção segura e pontualidade britânica. Recomendo de olhos fechados!"</p>
+                <div class="cliente-nome">Marcelo Oliveira</div>
+                <div class="cliente-cargo">Empresário — Belo Horizonte/MG</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Localização e Contato -->
+    <section id="localizacao">
+        <div class="section-title">
+            <h2>Localização & Contato</h2>
+            <p>Ponto de atendimento no Aeroporto Internacional de Belo Horizonte / Confins.</p>
+        </div>
+        <div class="localizacao-grid">
+            <div class="endereco-card">
+                <div class="endereco-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h4>Endereço Base</h4>
+                        <p>Aeroporto Internacional Belo Horizonte/Confins–Tancredo Neves (CNF)<br>
+                        Rodovia LMG-800, Km 7,9, s/n – Confins, MG<br>
+                        CEP 33500-900 (em alguns registros: 33500-000)</p>
+                    </div>
+                </div>
+                <div class="endereco-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <div>
+                        <h4>WhatsApp Direct (Damásio)</h4>
+                        <p><a href="https://wa.me/5531991567439" target="_blank" style="color: var(--accent); text-decoration: none; font-weight: 600;">(31) 99156-7439</a></p>
+                    </div>
+                </div>
+                <div class="endereco-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h4>E-mail</h4>
+                        <p><a href="mailto:contato@damasiotaxiexecutivo.com.br" style="color: var(--text-light); text-decoration: none;">contato@damasiotaxiexecutivo.com.br</a></p>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="https://instagram.com/" target="_blank" class="social-btn"><i class="fab fa-instagram"></i> Instagram</a>
+                    <a href="mailto:contato@damasiotaxiexecutivo.com.br" class="social-btn"><i class="fas fa-envelope"></i> E-mail</a>
+                    <a href="https://wa.me/5531991567439" target="_blank" class="social-btn"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                </div>
+            </div>
+            <div class="mapa-container">
+                <iframe
+                    src="https://www.google.com/maps?q=Aeroporto+Internacional+de+Belo+Horizonte+Confins+LMG-800+Km+7,9&output=embed"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Botão Flutuante WhatsApp -->
+    <a href="https://wa.me/5531991567439?text=Ol%C3%A1%20Dam%C3%A1sio%2C%20vim%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20corrida." target="_blank" class="whatsapp-float" aria-label="Falar no WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>&copy; 2026 Damásio Táxi Executivo — Aeroporto de Confins (CNF). Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menuBtn');
+        const navMenu = document.getElementById('navMenu');
+
+        menuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        document.querySelectorAll('#navMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(() => console.log('PWA registrado com sucesso'))
+                    .catch((err) => console.log('Erro no PWA:', err));
+            });
+        }
+    </script>
+</body>
+</html>
+
+ 
